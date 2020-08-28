@@ -46,7 +46,10 @@ For most forces you can define to make an expression `relative`, it would have a
 - application point : the provided point is relative to the object _position_ and _rotation_
 - linear force and moment : this provided vector is relative to the object _rotation_
 
-You can define separate abstract forces, which is using the same possibilities listed above, but can use some custom arguments.
+### How to reuse forces
+You can define separate abstract forces, which is using the same possibilities listed above, but can use some custom arguments. Then you may insert the abstract forces you defined using their name.
+
+Another good practice if many of your object have the same forces applied to them (with same arguments), it to define an `abstract object` containing those forces. Then you may apply these forces to every object in your simulation.
 
 ## Running a simulation
 
@@ -64,3 +67,25 @@ Simulation have many properties you can specify :
 | Override rules | Replacements for specific values in the simulation | false | current world.myObject.mass = 67 kg
 | Metrics | Metrics to display during runtime, for expressions with units the unit is displayed automatically | | Distance with origin = current world.myObject.distance with([0,0,0])
 | Alternative views | Alternative views of the simulation that will be displayed next to the original one, you may define override rules or specific metrics for your alternative view | | alternative view +> override rules +> current world.myObject.texture = color(red, none)|
+
+### Setting the camera properly
+
+Setting the camera at a right position might be tricky. This section explain some techniques to set it right.
+
+#### Camera focus
+Usually a good start is to set the **focus on the object** you want to see. You may refer to your objects by accessing the world by typing `current world`, then access sub-worlds or objects with a `.`.
+
+Another interesting property is the world `mass center` property. For objects that are close to each other, using the center of mass of your world might be better than focusing on one single object.
+
+Examples:
+- `current world.mass center`
+- `current world.myObject` (or `current world.myObject.position`, which you can combine with other vectors)
+- `current world.myNestedWorld.mass center`
+
+####
+
+The second step is to set the camera position. For starters, you may set it close to your camera focus, using relative coordinates : `current world.myObject.position + cartesian(x = [30 m], y = 0, z = 0)`, pick a distance that is in the same scale as your object size. If your object has a radius of 500 m, `1500 m` may be a good distance.
+
+You may also use individual part of your object coordinates to follow its track on only some axis : `cartesian(x = current world.myObject.position.x, y = [20 m], z = 0)`.
+
+**Note:** Setting the camera position as the position of an object will probably result in rendering issues if the texture is set (at time of writing there is no way to disable the rendering) as the camera would be inside your object.
