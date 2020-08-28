@@ -6,7 +6,7 @@ We will take for example a style allowing an object to have its **rendered** pos
 ### Creating a style key
 The first step to define a new style is to provide a **style key** concept. The style key serve both when defining the style value or referencing to it.
 
-You may create a concept extending the StyleKey concept and provide an alias. You can already implements a IUseSpecificExpressions interface, it is optional but we will see the use of this later.
+You have to create a concept extending the StyleKey concept and provide an alias. You may optionally implement the `IUseSpecificExpressions` interface, it is to restrain the kind of expressions that can be used as values for your style (if not implemented, any expression may be used, there will still be type checking to prevent the user from entering wrong values).
 ```java
 concept RenderAtStyleKey extends    StyleKey
                          implements IUseSpecificExpressions
