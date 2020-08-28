@@ -103,7 +103,7 @@ Style specific implementation apart, here is how is goes in the java runtime as 
 Adding your style to the runtime would require (keeping the same process) the following steps:
 
 #### Adding your style key in the `PropKey` enum
-Your just have to add a member. If your key is more complex (let's say you have some kind of style key acting like an array), you would need to refactor the `PropertiesBuilder` map to support that (using a string key would be the easiest way to go, and would allow to keep the current enum using their name as string in the map).
+You just have to add a member. If your key is more complex (let's say you have some kind of style key acting like an array), you would need to refactor the `PropertiesBuilder` map to support that (using a string key would be the easiest way to go, and would allow to keep the current enum using their name as string in the map).
 
 #### Implement your style behavior in the runtime
 There is no guideline on this, since every style might result in different implementation.
