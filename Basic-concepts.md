@@ -2,13 +2,13 @@
 
 A simulation is composed of physical objects, grouped into worlds.
 
-The language allow to define worlds, composed of objects and inclusions of other worlds.
+The language allows users to define worlds, composed of objects. Worlds can include other worlds at a given position.
 
 ## Defining objects
 
-A physical object has many properties to be set, the properties important for motion are located at the beginning of the definition, whereas other properties (such as color or how the collision is handled) are regrouped in the styles section.
+A physical object has many properties to be set, the properties important for the motion are located at the beginning of the definition, whereas other properties (such as color or how collisions are handled) are regrouped in the styles section further down.
 
-The forces applied and the styles of the object can be inherited from abstract objects. If not parent is specified to an object or abstract object, its parent will be BaseObject by default.
+The forces applied and the styles of the object can be inherited from abstract parent objects. If no parent object is specified for an object or an abstract object, its parent will be set to BaseObject by default.
 
 ### Object properties
 | Name | Description | Mandatory | Expected type | Example |
