@@ -18,7 +18,7 @@ concept RenderAtStyleKey extends    StyleKey
 
 Unless you want to add additional accessor fields to your key, there is no need to define an editor for your key (default one is implemented in StyleKey).
 
-### Create expressions for your style
+### Create expressions for your style (optional)
 Now we have a style key, we may define the expression that will be used for this key. In our example, we will make two concepts : 
 - RenderPosMapperExpr : a concept that contains an expression mapping the current position to the target expression
 - ActualPosExpr : a concept referencing the current position
@@ -42,7 +42,7 @@ concept ActualPosExpr extends StyleSpecificExpression
  
   << ... >>
 ```
-### Bind the style key and expression together
+### Bind the style key and values expressions together
 
 In order to have type checking for the expression, we need to specify the type of both our style key and our custom expressions.
 
