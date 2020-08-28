@@ -82,7 +82,7 @@ concept behavior RenderAtStyleKey {
 ```
 **Note:** the expressions we defined may actually be replaced by a kernelF lambda expression, in which case we would only need to set the type of our style key to the function type `(vector<real[length]> => vector<real[length]>)` and the concept returned for `getSpecificExpressionConcept` to `ShortLambdaExpression` (or `ILambdaLike`).
 
-### Provide a default value for you style
+### Provide a default value for your style
 All styles need to have their default value defined in the `BaseObject` abstract object (`Physics.baseobject` accessory model) unless the runtime in every target language handle values that are not set.
 
 ```java
