@@ -42,14 +42,14 @@ There is many possibilities to add a force to an object or an abstract object :
 - conditional force : wraps a force that is applied only if the condition is met
 - abstract force : call a defined abstract force, providing arguments
 
-For most forces you can define to make an expression `relative`, it would have a different meaning depending on the expression that will be relative : 
+For most forces you can define components to be `relative`, it would have a different meaning depending on the expression that will be relative : 
 - application point : the provided point is relative to the object _position_ and _rotation_
 - linear force and moment : this provided vector is relative to the object _rotation_
 
 ### How to reuse forces
 You can define separate abstract forces, which is using the same possibilities listed above, but can use some custom arguments. Then you may insert the abstract forces you defined using their name.
 
-Another good practice if many of your object have the same forces applied to them (with same arguments), it to define an `abstract object` containing those forces. Then you may apply these forces to every object in your simulation.
+Another good practice if many of your object have the same forces applied to them (with same arguments), is to define an `abstract object` containing those forces. Then you may apply these forces to every object in your simulation.
 
 ## Running a simulation
 
