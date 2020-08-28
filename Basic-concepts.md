@@ -60,13 +60,13 @@ Simulation have many properties you can specify :
 | Name | Description | Mandatory | Example |
 |------|-------------|-----------|---------|
 | World | The world to simulate | true | SampleWorld
-| Simulation speed | Duration of a real time second in the simulation (for huge simulations the time may go slower than the provided rate) | false | 1 min
-| Simulation scale | Rendering scale of the simulation, does not impact the size viewed from the camera, this option is to use when the objects and distances are really small or really big and only impact the precision of the rendering (it is recommended to have a scale that fits you smallest object in case of issues) | false | none
-| Camera position | Position of the camera | false | current world.myObject.position + [30m, 0, 0]
-| Camera focus | Focus of the camera | false | current.myObjectToSee
-| Override rules | Replacements for specific values in the simulation | false | current world.myObject.mass = 67 kg
-| Metrics | Metrics to display during runtime, for expressions with units the unit is displayed automatically | | Distance with origin = current world.myObject.distance with([0,0,0])
-| Alternative views | Alternative views of the simulation that will be displayed next to the original one, you may define override rules or specific metrics for your alternative view | | alternative view +> override rules +> current world.myObject.texture = color(red, none)|
+| Simulation speed | Duration of a real time second in the simulation (for huge simulations the time may go slower than the provided rate) | false | `[1 min]`
+| Simulation scale | Rendering scale of the simulation, does not impact the size viewed from the camera, this option is to use when the objects and distances are really small or really big and only impact the precision of the rendering (it is recommended to have a scale that fits your smallest object in case of issues) | false | `none`
+| Camera position | Position of the camera | false | `current world.myObject.position + [30m, 0, 0]`
+| Camera focus | Focus of the camera | false | `current.myObjectToSee`
+| Override rules | Replacements for specific values in the simulation | false | `current world.myObject.mass = 67 kg`
+| Metrics | Metrics to display during runtime, for expressions with units the unit is displayed automatically | | `Distance with origin = current world.myObject.distance with([0,0,0])`
+| Alternative views | Alternative views of the simulation that will be displayed next to the original one, you may define override rules or specific metrics for your alternative view | | `alternative view { override rules [ current world.myObject.texture = color(red, none) ] }` |
 
 ### Setting the camera properly
 
