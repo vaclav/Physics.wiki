@@ -11,27 +11,27 @@ A physical object has many properties to be set, the properties important for mo
 The forces applied and the styles of the object can be inherited from abstract objects. If not parent is specified to an object or abstract object, its parent will be BaseObject by default.
 
 ### Object properties
-| Name | Description | Mandatory | Useful concepts | Example |
+| Name | Description | Mandatory | Expected type | Example |
 |------|-------------|-----------|-----------------|---------|
-| Mass | Mass of the object | true | unit expression | 50 kg |
-| Position | Initial position of the object in the current world | true | coordinates | cartesian coordinates[0, 0, 0] |
-| Velocity | Initial velocity of the object | false | coordinates | spherical coordinates[r=3 mps, tetha=pi * 1 rad, phi = 0] |
+| Mass | Mass of the object | true | mass scalar | `[50 kg]` |
+| Position | Initial position of the object in the current world | true | length vector | `cartesian(x = 0, y = 0, z = 0)` |
+| Velocity | Initial velocity of the object | false | speed vector | `spherical(r=3 mps, tetha=pi * 1 rad, phi = 0)` |
 | Rotation | Initial rotation of the object | false | rotation | euler angles rotation |
-| Rotation speed | Initial angular velocity | false | coordinates | cartesian coordinates[3 rad*s^-1, 0, 3 deg / 1 h] |
+| Rotation speed | Initial angular velocity | false | angular speed vector | `cartesian coordinates(x = [3 rad*s^-1], y = 0, z = [3 deg] / [1 h])` |
 
 
 ### Object styles / properties
 
 | Name | Description | Possible values | Default value (BaseObject) |
 |------|-------------|-----------------|----------------------------|
-| Pause on collision | Whether the simulation is paused upon collision | true, false | false |
-| Emit light | Whether the object emit light | true, false | false |
-| Collision reaction | Reaction of the object when colliding with another object | merge, elastic reaction, ignore, dissapear | elastic reaction |
-| Texture | Texture applied during rendering | Color, Picture | Color(fill=white, stroke=black) |
-| Shape | Shape of the object | box, sphere | sphere |
-| Box size [xyz] | Size of a side of a box (applied if shape = box | Length | Side of a cube with volume mass * 1 m³/kg |
-| Sphere radius | Radius of a sphere (applied if shape = sphere) | Length | Radius of a sphere with volume mass * 1 m³/kg |
-| Trace | Trail following the object trajectory | Enabled, Disabled | Disabled |
+| pause-on-collision | Whether the simulation is paused upon collision | true, false | `false` |
+| emit-light | Whether the object emit light | true, false | `false` |
+| collision-reaction | Reaction of the object when colliding with another object | merge, elastic reaction, ignore, dissapear | `elastic reaction` |
+| texture | Texture applied during rendering | Color, Picture | `color texture(fill=white, stroke=black)` |
+| shape | Shape of the object | box, sphere | `sphere` |
+| box-size-[xyz] | Size of a side of a box (applied if shape = box | Length | Side of a cube with volume mass * 1 m³/kg |
+| sphere-radius | Radius of a sphere (applied if shape = sphere) | Length | Radius of a sphere with volume mass * 1 m³/kg |
+| trace | Trail following the object trajectory | Enabled, Disabled | `Disabled` |
 
 ## Defining forces
 
@@ -82,7 +82,7 @@ Examples:
 - `current world.myObject` (or `current world.myObject.position`, which you can combine with other vectors)
 - `current world.myNestedWorld.mass center`
 
-####
+#### Camera position
 
 The second step is to set the camera position. For starters, you may set it close to your camera focus, using relative coordinates : `current world.myObject.position + cartesian(x = [30 m], y = 0, z = 0)`, pick a distance that is in the same scale as your object size. If your object has a radius of 500 m, `1500 m` may be a good distance.
 
