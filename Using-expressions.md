@@ -51,9 +51,9 @@ You may also combine dimensions with multiplying operations, such as `[3 mps] + 
 ### Strip the dimension
 By default, the dimension of a number propagate to its surrounding expression (`[3 mps] * 5 / 1` will have a dimension of `speed`). In some case you might want to use the actual value of the expression without any dimensions.
 
-For example, some math expressions such as sin, asin might not support dimensions (so angles do not fit inside of those). In such case you may use a `UseAsExpression`, which allow to remove the dimension and specify the target unit.
+For example, some math expressions such as sin, asin might not support dimensions (so angles do not fit inside of those). In such case you may use a `use as` operation (`UseUnitExpressionAs`) on your numerical values, which allows to remove the dimension and specify the unit of the target value (which wont have dimensions/units anymore).
 
-To add such expression you need to insert a dot on the right of your expression, then type "use as" and specify the unit.
+To add such expression you need to insert a dot on the right of your expression, then type "use as" (+ `<ctrl> + <space>`) and specify the unit.
 
 #### Examples
 
