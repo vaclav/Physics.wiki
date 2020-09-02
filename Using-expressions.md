@@ -35,7 +35,11 @@ cartesian(x = {
 ```
 
 #### Mathematical expressions
-Some mathematical expressions are also available, such as `cos`, `sin` or a sum expression.
+Some mathematical expressions are also available from kernelF, such as `cos`, `sin` or a sum expression.
+
+In addition to kernelF mathematical expressions, two expressions were defined in the Physics language
+- n-root : allow to compute the root of a number (not only square root but cube root and more)
+- exp : allow to computer the exponential function, exp(1) will equals [e](https://en.wikipedia.org/wiki/E_(mathematical_constant)).
 
 ## Dimensional expressions
 In the physics language, you may not only use plain numbers, you can define their dimensions (such as length, time, speed...).
