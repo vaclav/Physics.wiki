@@ -18,13 +18,6 @@ This issue might be related to [a iets3.opensource issue](https://github.com/IET
 
 **Wiki Todo:** remove the restarting MPS part when [the linked issue is resolved](https://github.com/IETS3/iets3.opensource/issues/329)
 
-### The scientific notation for numbers is broken / Some small values seems to be considered as 0 on runtime
-Using expression such as `3.0e-10` might currently cause issues due to simpleTypes implementation.
-
-**Quick fix :** use pow expression instead of simple literal (type `<numeric value> * pow 10 <tab> <power of 10>`)
-
-**Wiki Todo:** remove/ignore this section when [this merge request](https://github.com/IETS3/iets3.opensource/pull/391) is merged or [this issue](https://github.com/IETS3/iets3.opensource/issues/390) is revolved
-
 ### Unable to write the value of my abstract force argument
 Abstract force call are a bit specific regarding their arguments edition.
 
