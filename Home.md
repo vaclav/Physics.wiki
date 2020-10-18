@@ -14,7 +14,7 @@ Here are some pages that might be useful to understand or improve the language.
 - [Typings](./Typing) : describe the types used in the Physics language
 - [Dependencies](./Dependencies) : description of dependencies for both the language and the java runtime
 - [Java Runtime Behavior](./Java-runtime-behavior) : some details about the java runtime
-- [Javascript Runtime](./Java-runtime-behavior) : some details about the javascript runtime
+- [Javascript Runtime](./Javascript-Runtime) : some details about the javascript runtime
 - [Extending Object Styles](./Extending-object-styles) : a step by step description of how to add styles / custom properties to physical objects
 
 In addition, you may find a list of features and issues to fix in the `TODO.md` file inside the project.
