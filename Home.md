@@ -10,10 +10,11 @@ In case you run into a problem or have some difficulties, please check the [trou
 ## Understanding / improving the language
 
 Here are some pages that might be useful to understand or improve the language.
-- [Project Structure](/Project-structure) : description of the structure of the languages in the project
+- [Project Structure](./Project-structure) : description of the structure of the languages in the project
 - [Typings](./Typing) : describe the types used in the Physics language
 - [Dependencies](./Dependencies) : description of dependencies for both the language and the java runtime
-- [Java Runtime Behavior](/Java-runtime-behavior) : some details about the java runtime
+- [Java Runtime Behavior](./Java-runtime-behavior) : some details about the java runtime
+- [Javascript Runtime](./Java-runtime-behavior) : some details about the javascript runtime
 - [Extending Object Styles](./Extending-object-styles) : a step by step description of how to add styles / custom properties to physical objects
 
 In addition, you may find a list of features and issues to fix in the `TODO.md` file inside the project.
