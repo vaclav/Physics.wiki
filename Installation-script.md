@@ -18,8 +18,6 @@ _Physics_ is based on [iets3.opensource](https://github.com/IETS3/iets3.opensour
 
 Those dependencies are fetched into the `artifacts` directory with the gradle script using maven repositories : 
 - [mbeddr repository](https://projects.itemis.de/nexus/content/repositories/mbeddr/): for _mbeddr_ and _iets3.opensource_
-- your local maven repository : for _iets3.opensource.genjs_ after it is installed on your system
-
-If _iets3.opensource.genjs_ is not found on your local (or configured remote) repository, the script will download it and build it from source.
+- [jitpack repository](https://jitpack.io/#cdelabou/iets3.genjs): for _iets3.genjs_ (and _ecmascript4mps_)
 
 Afterwards, those dependencies are made visible to MPS with the `generateLibrariesXml` gradle task. It creates a `libraries.xml` in the `.mps` folder which point to all required artifacts.
