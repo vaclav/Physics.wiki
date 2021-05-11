@@ -23,6 +23,28 @@ Abstract force call are a bit specific regarding their arguments edition.
 
 You have to specify an argument you first want to fill (`<ctrl> + <space>` in the empty parenthesis to choose), or insert a missing one by pressing enter (when done with an argument, just press enter or `,` to fill the next one).
 
+### Unable to run Java simulations
+Because of the java dependencies and with newer java versions, it is possible that the code wont run on some environments with the error below.
+
+```
+java.lang.IllegalAccessError: class processing.opengl.PJOGL (in unnamed module @0x4206a205) cannot access class com.jogamp.opengl.glu.GLU (in module jogl.all) because module jogl.all does not export com.jogamp.opengl.glu to unnamed module @0x4206a205
+```
+
+A quickfix for now would be to add the following arguments to the VM options (**Run** > **Edit configurations** > Select the configuration that failed after running a node and add content below to **VM parameters**).
+
+```
+--add-exports gluegen.rt/com.jogamp.common.util=ALL-UNNAMED
+--add-exports jogl.all/com.jogamp.opengl.glu=ALL-UNNAMED
+--add-exports jogl.all/com.jogamp.newt=ALL-UNNAMED
+--add-exports jogl.all/com.jogamp.newt.opengl=ALL-UNNAMED
+--add-exports jogl.all/com.jogamp.newt.util=ALL-UNNAMED
+--add-exports jogl.all/com.jogamp.newt.event=ALL-UNNAMED
+--add-exports jogl.all/com.jogamp.opengl.util=ALL-UNNAMED
+--add-exports jogl.all/com.jogamp.nativewindow.util=ALL-UNNAMED
+```
+
+Any more practical solution is welcome!
+
 ## Developer issues
 ### The `:~:` (comparable) operator is not working as expected
 
